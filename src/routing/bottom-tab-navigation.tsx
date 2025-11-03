@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import ProfileScreen from '../screens/ProfileScreen';
 import { NavigationContainer } from '@react-navigation/native';
 import Feather from '@react-native-vector-icons/feather';
+import Lucide from '@react-native-vector-icons/lucide';
 import HomeScreen from '../screens/HomeScreen';
 import { useThemeStore } from '../store/Theme.store';
 import HomeRightHeader from '../components/HomeRightHeader';
@@ -16,15 +17,21 @@ export default function BottomTab() {
       <Tab.Navigator
         screenOptions={{
           headerShown: true,
+          headerShadowVisible: false,
           headerStyle: {
             backgroundColor: colors.background,
             shadowColor: 'transparent',
             elevation: 0,
+            marginHorizontal: 22,
           },
+
           headerTintColor: colors.text,
           headerTitleStyle: {
             fontSize: 20,
             fontWeight: 'light',
+          },
+          tabBarLabelStyle: {
+            color: colors.text,
           },
           tabBarStyle: {
             backgroundColor: colors.background,
@@ -32,6 +39,7 @@ export default function BottomTab() {
             borderTopColor: colors.border,
             height: 60,
           },
+          headerRight: () => <HomeRightHeader />,
           tabBarActiveTintColor: colors.primary,
           tabBarInactiveTintColor: colors.text,
         }}
@@ -40,27 +48,61 @@ export default function BottomTab() {
           name="Home"
           component={HomeScreen}
           options={{
-            headerShown: true,
             headerTitle: 'Dashboard',
-            headerRight: () => <HomeRightHeader />,
-            headerStyle: {
-              marginHorizontal: 22,
-              backgroundColor: colors.background,
-            },
-
-            headerShadowVisible: false,
             tabBarLabel: 'Home',
-            tabBarBadge: '1',
             tabBarIcon: ({ focused }) => (
               <Feather
                 name="home"
                 size={24}
-                color={focused ? '#007AFF' : '#999'}
+                color={focused ? colors.primary : '#999'}
               />
             ),
           }}
         />
-        <Tab.Screen name="Profile" component={ProfileScreen} />
+        <Tab.Screen
+          name="Leaderboard"
+          component={HomeScreen}
+          options={{
+            headerTitle: 'Leaderboard',
+            tabBarLabel: 'Leaderboard',
+            tabBarIcon: ({ focused }) => (
+              <Feather
+                name="trending-up"
+                size={24}
+                color={focused ? colors.primary : '#999'}
+              />
+            ),
+          }}
+        />
+        <Tab.Screen
+          name="Notification"
+          component={HomeScreen}
+          options={{
+            tabBarLabel: 'Notification',
+            tabBarIcon: ({ focused }) => (
+              <Feather
+                name="bell"
+                size={24}
+                color={focused ? colors.primary : '#999'}
+              />
+            ),
+          }}
+        />
+        <Tab.Screen
+          name="Matches"
+          component={ProfileScreen}
+          options={{
+            headerTitle: 'Matches',
+            tabBarLabel: 'Matches',
+            tabBarIcon: ({ focused }) => (
+              <Lucide
+                name="gamepad-2"
+                size={24}
+                color={focused ? colors.primary : '#999'}
+              />
+            ),
+          }}
+        />
       </Tab.Navigator>
     </NavigationContainer>
   );
