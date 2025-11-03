@@ -9,7 +9,7 @@ const Header = () => {
   return (
     <View>
       <ThemedView style={{ paddingVertical: 22 }}>
-        <ThemedText style={{ fontSize: 45, lineHeight: 34 }}>Hello,</ThemedText>
+        <ThemedText style={{ fontSize: 45 }}>Hello,</ThemedText>
         <View style={styles.nameContainer}>
           <ThemedText style={{ fontSize: 45, lineHeight: 55 }}>
             Deepak Kumar
